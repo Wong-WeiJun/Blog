@@ -20,17 +20,9 @@ import {
   deleteComment,
   type Comment as ApiComment,
 } from "@/lib/comments";
+import { formatDate } from "@/lib/utils";
 
 /* --- helpers --- */
-
-function formatDate(iso: string): string {
-  const d = new Date(iso);
-  return d.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
 
 function getInitials(name: string | null): string {
   if (!name) return "?";

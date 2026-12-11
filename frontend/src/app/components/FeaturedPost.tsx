@@ -3,15 +3,8 @@ import { ArrowRight, User } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { postsReadPosts } from "@/client/sdk.gen";
 import type { PostResponse } from "@/client/types.gen";
-
-function formatDate(iso: string | null | undefined): string {
-  if (!iso) return "";
-  return new Date(iso).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
+import { formatDate } from "@/lib/utils";
+import { TagPill } from "./TagPill";
 
 export function FeaturedPost() {
   const { data, isLoading } = useQuery({
@@ -93,9 +86,7 @@ export function FeaturedPost() {
               {postTags.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5">
                   {postTags.map((tag) => (
-                    <span key={tag.name} style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.75rem", fontWeight: 600, color: tag.color, background: `${tag.color}18`, border: `1px solid ${tag.color}30`, borderRadius: "6px", padding: "3px 10px" }}>
-                      {tag.name}
-                    </span>
+                    <TagPill key={tag.name} tag={tag} />
                   ))}
                 </div>
               )}

@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { postsReadPosts, tagsGetTags } from "@/client/sdk.gen";
 import type { PostResponse, TagWithCountResponse } from "@/client/types.gen";
+import { formatDate } from "@/lib/utils";
 
 function SidebarSection({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -14,15 +15,6 @@ function SidebarSection({ title, children }: { title: string; children: ReactNod
       {children}
     </div>
   );
-}
-
-function formatDate(iso: string | null | undefined): string {
-  if (!iso) return "";
-  return new Date(iso).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
 }
 
 function buildArchive(posts: PostResponse[]) {
@@ -55,10 +47,12 @@ export function Sidebar() {
     },
   });
 
+  // Fetches recent posts to group into a monthly archive. The backend has no
+  // dedicated archive endpoint, so we pull published_at via a capped list query.
   const { data: archivePosts = [] } = useQuery({
     queryKey: ["posts", "archive"],
     queryFn: async () => {
-      const res = await postsReadPosts({ query: { limit: 100, page: 1 } });
+      const res = await postsReadPosts({ query: { limit: 50, page: 1 } });
       return (res.data?.posts ?? []) as PostResponse[];
     },
   });
