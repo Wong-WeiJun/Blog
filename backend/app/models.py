@@ -537,7 +537,8 @@ class EducationEntry(SQLModel):
     start: str
     end: str
     current: bool = False
-    gpa: str = "—"
+    gpa: str | None = None
+    wam: str | None = None
     highlights: list[str] = []
 
 
