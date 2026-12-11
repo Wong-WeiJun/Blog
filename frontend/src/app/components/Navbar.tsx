@@ -96,7 +96,7 @@ function MenuItem({ icon, label, onClick, danger }: { icon: ReactNode; label: st
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const mobileSearchRef = useRef<HTMLInputElement>(null);
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const navLinks = [
@@ -191,7 +191,7 @@ export function Navbar() {
               {user ? (
                 <>
                   <button onClick={() => { setMenuOpen(false); navigate("/settings"); }} style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.875rem", color: "rgba(255,255,255,0.65)", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", padding: "7px 14px", cursor: "pointer" }}>Settings</button>
-                  <button onClick={() => { setMenuOpen(false); navigate("/"); }} style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.875rem", color: "#f87171", background: "transparent", border: "none", cursor: "pointer", padding: "7px 0" }}>Sign out</button>
+                  <button onClick={() => { setMenuOpen(false); logout(); }} style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.875rem", color: "#f87171", background: "transparent", border: "none", cursor: "pointer", padding: "7px 0" }}>Sign out</button>
                 </>
               ) : (
                 <button onClick={() => { setMenuOpen(false); navigate("/auth"); }} style={{ background: "#5046e5", color: "#fff", fontFamily: "'Inter', sans-serif", fontSize: "0.875rem", fontWeight: 500, padding: "8px 18px", borderRadius: "8px", border: "none", cursor: "pointer" }}>
