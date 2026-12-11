@@ -5,10 +5,10 @@ import {
   ImagePlus, Quote, Save, Send, Eye, X, Upload, Globe,
   Calendar, Loader2, Check, AlertCircle,
 } from "lucide-react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { postsCreatePost, postsUpdatePost, postsPublishPost } from "@/client/sdk.gen";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { postsCreatePost, postsUpdatePost, postsPublishPost, tagsGetTags } from "@/client/sdk.gen";
 import { uploadCoverImage, uploadPostImage } from "../../../lib/upload-image";
-import type { PostResponse, PostStatus } from "@/client/types.gen";
+import type { PostResponse, PostStatus, TagWithCountResponse } from "@/client/types.gen";
 import { BRAND_DOMAIN } from "../../../lib/constants";
 import useCustomToast from "../../../hooks/useCustomToast";
 import {
@@ -346,29 +346,38 @@ function CoverUpload({
 
 /* ──────────────────────────── tags input ────────────────────────── */
 
-const SUGGESTED_TAGS = ["AWS", "Terraform", "Docker", "Kubernetes", "CI/CD", "Linux", "Python", "GCP"];
-const TAG_COLORS: Record<string, string> = {
-  AWS: "#f97316", Terraform: "#8b5cf6", Docker: "#06b6d4",
-  Kubernetes: "#5046e5", "CI/CD": "#22c55e", Linux: "#f59e0b",
-  Python: "#ec4899", GCP: "#3b82f6",
-};
+const FALLBACK_COLOR = "#6b7280";
 
 function TagsInput({ value, onChange }: { value: string[]; onChange: (tags: string[]) => void }) {
   const [input, setInput] = useState("");
   const [showSugg, setShowSugg] = useState(false);
+
+  const { data: allTags = [] } = useQuery<TagWithCountResponse[]>({
+    queryKey: ["tags"],
+    queryFn: async () => {
+      const res = await tagsGetTags();
+      return (res.data ?? []) as TagWithCountResponse[];
+    },
+    staleTime: 60_000,
+  });
+
+  const tagColorMap = Object.fromEntries(allTags.map((t) => [t.name, t.color]));
+
   const addTag = (t: string) => {
     const val = t.trim();
     if (val && !value.includes(val)) onChange([...value, val]);
     setInput(""); setShowSugg(false);
   };
   const removeTag = (t: string) => onChange(value.filter((x) => x !== t));
-  const suggestions = SUGGESTED_TAGS.filter((s) => !value.includes(s) && s.toLowerCase().includes(input.toLowerCase()));
+  const suggestions = allTags
+    .map((t) => t.name)
+    .filter((s) => !value.includes(s) && s.toLowerCase().includes(input.toLowerCase()));
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
       <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.8rem", fontWeight: 600, color: "rgba(255,255,255,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", margin: 0 }}>Tags</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
         {value.map((tag) => {
-          const color = TAG_COLORS[tag] ?? "#6b7280";
+          const color = tagColorMap[tag] ?? FALLBACK_COLOR;
           return (
             <span key={tag} style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontFamily: "'Inter', sans-serif", fontSize: "0.75rem", fontWeight: 600, color, background: `${color}18`, border: `1px solid ${color}35`, borderRadius: "6px", padding: "3px 8px" }}>
               {tag}
