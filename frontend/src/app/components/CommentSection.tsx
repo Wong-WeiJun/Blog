@@ -11,7 +11,7 @@ import {
   Trash2,
   LogIn,
 } from "lucide-react";
-import { useAuthContext } from "@/lib/auth-context";
+import { useAuth } from "@/lib/auth-context";
 import {
   getPostComments,
   createPostComment,
@@ -99,7 +99,7 @@ function CommentCard({
   depth?: number;
   postId: string;
 }) {
-  const { user } = useAuthContext();
+  const { user } = useAuth();
   const queryClient = useQueryClient();
 
   const [showReply, setShowReply] = useState(false);
@@ -431,7 +431,7 @@ function CommentCard({
 /* --- public section wrapper --- */
 
 export function CommentSection({ postId }: { postId: string }) {
-  const { user } = useAuthContext();
+  const { user } = useAuth();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
