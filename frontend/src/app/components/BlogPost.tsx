@@ -155,8 +155,15 @@ export function BlogPost({ post }: { post: PostResponse }) {
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={{
-                    code({ className, children }: ComponentPropsWithoutRef<"code"> & { inline?: boolean }) {
-                      const isBlock = className?.startsWith("language-");
+                    // Strip ReactMarkdown's default <pre> wrapper — CodeBlock provides its own.
+                    pre({ children }) { return <>{children}</>; },
+                    code({ className, children }: ComponentPropsWithoutRef<"code">) {
+                      // Block code: has a language class, OR children contains newlines
+                      // (fenced blocks without a language specifier have no className but
+                      // always contain at least one \n).
+                      const isBlock =
+                        className?.startsWith("language-") ||
+                        (typeof children === "string" && children.includes("\n"));
                       if (isBlock) {
                         return (
                           <CodeBlock

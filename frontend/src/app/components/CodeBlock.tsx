@@ -110,7 +110,7 @@ export function CodeBlock({ filename, language = "bash", code }: Props) {
       <pre
         style={{
           margin: 0,
-          padding: "20px 20px",
+          padding: "20px",
           overflowX: "auto",
           fontSize: "0.8125rem",
           lineHeight: 1.75,
@@ -118,13 +118,15 @@ export function CodeBlock({ filename, language = "bash", code }: Props) {
           tabSize: 2,
         }}
       >
-        <code>
+        {/* display:block + min-width:max-content makes every line div fill the
+            full scroll width, so the row background covers short lines too. */}
+        <code style={{ display: "block", minWidth: "max-content" }}>
           {code.split("\n").map((line, i) => (
             <div key={i} style={{ display: "flex", gap: "16px", minHeight: "1.75em" }}>
               <span style={{ userSelect: "none", color: "rgba(255,255,255,0.18)", minWidth: "24px", textAlign: "right", flexShrink: 0 }}>
                 {i + 1}
               </span>
-              <span>{colorize(line)}</span>
+              <span style={{ flex: 1 }}>{colorize(line)}</span>
             </div>
           ))}
         </code>
