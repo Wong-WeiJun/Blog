@@ -309,7 +309,11 @@ function Education({ profile }: { profile: SiteAboutResponse }) {
                   </div>
                   <div style={{ textAlign: "right" }}>
                     <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "rgba(255,255,255,0.35)", margin: 0 }}>{edu.start} – {edu.end}</p>
-                    <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "#a5b4fc", margin: "4px 0 0" }}>GPA {edu.gpa}</p>
+                    {edu.wam ? (
+                      <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "#a5b4fc", margin: "4px 0 0" }}>WAM {edu.wam}</p>
+                    ) : edu.gpa ? (
+                      <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "#a5b4fc", margin: "4px 0 0" }}>GPA {edu.gpa}</p>
+                    ) : null}
                   </div>
                 </div>
 
