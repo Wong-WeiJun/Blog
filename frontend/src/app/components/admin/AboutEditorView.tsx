@@ -268,7 +268,7 @@ export function AboutEditorView({ onNavigateToProfile }: Props) {
 
         {tab === "education" && (
           <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-            <button onClick={() => update("education", [...education, { institution: "", degree: "", minor: "", start: "", end: "", current: false, gpa: "—", highlights: [] }])} style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: "6px", fontSize: "0.8rem", color: "#a5b4fc", background: "rgba(80,70,229,0.12)", border: "1px solid rgba(80,70,229,0.25)", borderRadius: "8px", padding: "6px 12px", cursor: "pointer" }}>
+            <button onClick={() => update("education", [...education, { institution: "", degree: "", minor: "", start: "", end: "", current: false, gpa: null, wam: null, highlights: [] }])} style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: "6px", fontSize: "0.8rem", color: "#a5b4fc", background: "rgba(80,70,229,0.12)", border: "1px solid rgba(80,70,229,0.25)", borderRadius: "8px", padding: "6px 12px", cursor: "pointer" }}>
               <Plus size={14} /> Add education entry
             </button>
             {education.map((edu, i) => (
@@ -277,9 +277,12 @@ export function AboutEditorView({ onNavigateToProfile }: Props) {
                   <Field label="Institution" value={edu.institution} onChange={(v) => { const next = [...education]; next[i] = { ...edu, institution: v }; update("education", next); }} />
                   <Field label="Degree" value={edu.degree} onChange={(v) => { const next = [...education]; next[i] = { ...edu, degree: v }; update("education", next); }} />
                   <Field label="Minor" value={edu.minor ?? ""} onChange={(v) => { const next = [...education]; next[i] = { ...edu, minor: v }; update("education", next); }} />
-                  <Field label="GPA" value={edu.gpa ?? ""} onChange={(v) => { const next = [...education]; next[i] = { ...edu, gpa: v }; update("education", next); }} />
                   <Field label="Start" value={edu.start} onChange={(v) => { const next = [...education]; next[i] = { ...edu, start: v }; update("education", next); }} />
                   <Field label="End" value={edu.end} onChange={(v) => { const next = [...education]; next[i] = { ...edu, end: v }; update("education", next); }} />
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                  <Field label="WAM" placeholder="e.g. 75.3 — shown instead of GPA if set" value={edu.wam ?? ""} onChange={(v) => { const next = [...education]; next[i] = { ...edu, wam: v || null }; update("education", next); }} />
+                  <Field label="GPA" placeholder="e.g. 3.8 — shown only if WAM is empty" value={edu.gpa ?? ""} onChange={(v) => { const next = [...education]; next[i] = { ...edu, gpa: v || null }; update("education", next); }} />
                 </div>
                 <label style={{ display: "flex", alignItems: "center", gap: "8px", color: "rgba(255,255,255,0.7)", fontSize: "0.875rem", cursor: "pointer" }}>
                   <input type="checkbox" checked={edu.current} onChange={(e) => { const next = [...education]; next[i] = { ...edu, current: e.target.checked }; update("education", next); }} />
