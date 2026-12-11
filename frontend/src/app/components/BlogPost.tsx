@@ -1,6 +1,7 @@
 import { useState, type ComponentPropsWithoutRef } from "react";
-import { useNavigate, Link } from "react-router";
+import { useNavigate } from "react-router";
 import { Eye, Clock, ArrowLeft, Link2 } from "lucide-react";
+import { TagPill } from "./TagPill";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ReadingProgress } from "./ReadingProgress";
@@ -40,15 +41,7 @@ export function BlogPost({ post }: { post: PostResponse }) {
         {/* Tag pills */}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "20px" }}>
           {(post.tags ?? []).slice(0, 4).map((tag) => (
-            <Link
-              key={tag.name}
-              to={`/tag/${tag.name}`}
-              style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.75rem", fontWeight: 600, color: tag.color, background: `${tag.color}18`, border: `1px solid ${tag.color}38`, borderRadius: "6px", padding: "4px 11px", textDecoration: "none", transition: "background 0.15s" }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = `${tag.color}30`)}
-              onMouseLeave={(e) => (e.currentTarget.style.background = `${tag.color}18`)}
-            >
-              {tag.name}
-            </Link>
+            <TagPill key={tag.name} tag={tag} linked />
           ))}
         </div>
 

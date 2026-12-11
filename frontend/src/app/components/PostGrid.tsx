@@ -1,10 +1,10 @@
-// PostGrid.tsx
 import { useState, useEffect } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { postsReadPosts, tagsGetTags } from "@/client/sdk.gen";
 import type { PostResponse, TagWithCountResponse } from "@/client/types.gen";
+import { TagPill } from "./TagPill";
 
 // ─── PostCard ────────────────────────────────────────────────────────────────
 export function PostCard({ post }: { post: PostResponse }) {
@@ -42,16 +42,7 @@ export function PostCard({ post }: { post: PostResponse }) {
       <div className="flex items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {postTags.map((tag) => (
-            <span key={tag.name} style={{
-              fontFamily: "'Inter', sans-serif", fontSize: "0.72rem", fontWeight: 600,
-              color: tag.color,
-              background: `${tag.color}18`,
-              border: `1px solid ${tag.color}38`,
-              borderRadius: "6px", padding: "3px 9px",
-              whiteSpace: "nowrap",
-            }}>
-              {tag.name}
-            </span>
+            <TagPill key={tag.name} tag={tag} />
           ))}
         </div>
         <span style={{
