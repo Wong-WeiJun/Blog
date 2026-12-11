@@ -3,8 +3,6 @@ import { useNavigate, Link } from "react-router";
 import { Eye, Clock, ArrowLeft, Link2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import rehypeHighlight from "rehype-highlight";
-import "highlight.js/styles/github-dark.css";
 import { ReadingProgress } from "./ReadingProgress";
 import { CodeBlock, InlineCode } from "./CodeBlock";
 import { CommentSection } from "./CommentSection";
@@ -158,12 +156,11 @@ export function BlogPost({ post }: { post: PostResponse }) {
       {/* Body */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="flex flex-col xl:flex-row xl:items-start xl:justify-center" style={{ gap: "96px" }}>
-          <article style={{ flex: "0 1 72ch", minWidth: 0, maxWidth: "72ch", order: -1 }}>
+          <article style={{ flex: "0 1 72ch", minWidth: 0, maxWidth: "72ch" }}>
             {post.content ? (
               <div className="prose-blog">
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
-                  rehypePlugins={[rehypeHighlight]}
                   components={{
                     code({ className, children }: ComponentPropsWithoutRef<"code"> & { inline?: boolean }) {
                       const isBlock = className?.startsWith("language-");
