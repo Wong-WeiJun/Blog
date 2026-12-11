@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router";
-import { Search, X, Menu, Settings, LogOut, LayoutDashboard, ChevronDown } from "lucide-react";
+import { X, Menu, Settings, LogOut, LayoutDashboard, ChevronDown } from "lucide-react";
 import { useAuth } from "../../lib/auth-context";
 import { BrandLogo } from "./BrandLogo";
 
@@ -95,7 +95,6 @@ function MenuItem({ icon, label, onClick, danger }: { icon: ReactNode; label: st
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const mobileSearchRef = useRef<HTMLInputElement>(null);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -177,17 +176,6 @@ export function Navbar() {
               </Link>
             ))}
             <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "16px", display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
-              <button
-                onClick={() => mobileSearchRef.current?.focus()}
-                style={{ color: "rgba(255,255,255,0.6)", background: "none", border: "none", cursor: "pointer", display: "flex" }}
-              >
-                <Search size={18} />
-              </button>
-              <input
-                ref={mobileSearchRef}
-                placeholder="Search posts…"
-                style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "8px", padding: "6px 10px", color: "#fff", fontSize: "0.875rem", fontFamily: "'Inter', sans-serif", width: "120px", outline: "none" }}
-              />
               {user ? (
                 <>
                   <button onClick={() => { setMenuOpen(false); navigate("/settings"); }} style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.875rem", color: "rgba(255,255,255,0.65)", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", padding: "7px 14px", cursor: "pointer" }}>Settings</button>
