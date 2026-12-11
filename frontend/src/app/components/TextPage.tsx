@@ -273,95 +273,40 @@ const SECTIONS = [
 
 export function TextPage() {
   return (
-    <div
+    <main
       style={{
-        minHeight: "100vh",
-        background: "linear-gradient(160deg, #080a1a 0%, #0a0c1e 45%, #060818 100%)",
-        color: "#fff",
-        fontFamily: "'Inter', sans-serif",
+        maxWidth: "65ch",
+        margin: "0 auto",
+        padding: "48px 32px 96px",
       }}
     >
-      {/* ── top bar ── */}
-      <div
+      {/* Back link */}
+      <Link
+        to="/blog"
         style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 60,
-          borderBottom: "1px solid rgba(255,255,255,0.07)",
-          background: "rgba(8,10,26,0.95)",
-          backdropFilter: "blur(12px)",
-          height: "52px",
-          display: "flex",
-          alignItems: "center",
-          padding: "0 32px",
-          gap: "16px",
+          display: "inline-flex", alignItems: "center", gap: "6px",
+          fontFamily: "'Inter', sans-serif", fontSize: "0.875rem", fontWeight: 500,
+          color: "rgba(255,255,255,0.5)", textDecoration: "none",
+          transition: "color 0.15s", marginBottom: "40px",
         }}
+        onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
+        onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.5)")}
       >
-        <Link
-          to="/blog"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "6px",
-            fontFamily: "'Inter', sans-serif",
-            fontSize: "0.875rem",
-            color: "rgba(255,255,255,0.45)",
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            padding: 0,
-            transition: "color 0.15s",
-            textDecoration: "none",
-          }}
-          onMouseEnter={(e) =>
-            (e.currentTarget.style.color = "#fff")
-          }
-          onMouseLeave={(e) =>
-            (e.currentTarget.style.color = "rgba(255,255,255,0.45)")
-          }
-        >
-          <ArrowLeft size={15} />
-          Blog
-        </Link>
-        <div
-          style={{
-            width: "1px",
-            height: "18px",
-            background: "rgba(255,255,255,0.1)",
-          }}
-        />
-        <span
-          style={{
-            fontFamily: "'Fraunces', serif",
-            fontWeight: 700,
-            fontSize: "1rem",
-            color: "#fff",
-          }}
-        >
-          Privacy Policy
-        </span>
-      </div>
+        <ArrowLeft size={15} />
+        Blog
+      </Link>
 
-      {/* ── reading column ── */}
-      <main
-        style={{
-          maxWidth: "65ch",
-          margin: "0 auto",
-          padding: "64px 32px 96px",
-        }}
-      >
-        {/* header */}
-        <PageH1>Privacy Policy</PageH1>
-        <Metadata>Last Updated: June 18, 2026</Metadata>
+      {/* header */}
+      <PageH1>Privacy Policy</PageH1>
+      <Metadata>Last Updated: June 18, 2026</Metadata>
 
-        {/* sections */}
-        {SECTIONS.map((section, i) => (
-          <div key={i}>
-            <PageH2>{section.h2}</PageH2>
-            {section.content}
-          </div>
-        ))}
-      </main>
-    </div>
+      {/* sections */}
+      {SECTIONS.map((section, i) => (
+        <div key={i}>
+          <PageH2>{section.h2}</PageH2>
+          {section.content}
+        </div>
+      ))}
+    </main>
   );
 }
