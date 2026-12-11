@@ -88,7 +88,7 @@ export const DEFAULT_ABOUT_PROFILE: SiteAboutResponse = {
       start: "Aug 2022",
       end: "May 2026",
       current: true,
-      gpa: "—",
+      gpa: null,
       highlights: ["Add your achievements here"],
     },
     {
@@ -98,7 +98,7 @@ export const DEFAULT_ABOUT_PROFILE: SiteAboutResponse = {
       start: "Apr 2019",
       end: "Mar 2022",
       current: false,
-      gpa: "—",
+      gpa: null,
       highlights: ["Add your highlights here"],
     },
   ],

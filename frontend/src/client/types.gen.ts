@@ -292,7 +292,11 @@ export type EducationEntry = {
     /**
      * Gpa
      */
-    gpa?: string;
+    gpa?: string | null;
+    /**
+     * Wam
+     */
+    wam?: string | null;
     /**
      * Highlights
      */
